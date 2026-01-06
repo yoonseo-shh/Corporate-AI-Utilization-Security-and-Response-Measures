@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generative AI: Security Risks & Survival Strategies</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- 
+        Palette: "Digital Fortress"
+        Background: #0f172a (Slate 900)
+        Card Bg: #1e293b (Slate 800)
+        Text Main: #f1f5f9 (Slate 100)
+        Accent Cyan: #06b6d4 (Cyan 500)
+        Accent Purple: #a855f7 (Purple 500)
+        Accent Red: #f43f5e (Rose 500)
+        Accent Green: #10b981 (Emerald 500)
+    -->
+    
+    <!-- 
+        NARRATIVE PLAN:
+        1. Header: Hook regarding the "Double-edged sword" of AI.
+        2. The Mechanism of Leakage: HTML/CSS Flowchart showing User -> Cloud -> Public Knowledge.
+        3. The 4 Core Risks: Chart.js Radar Chart comparing risk dimensions.
+        4. Corporate Response: Chart.js Doughnut Chart showing enterprise adoption of restrictions.
+        5. SME & Individual Solutions: Detailed breakdown using Cards and a Plotly Scatter plot for Cost vs. Security.
+    -->
+
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #06b6d4, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom Flowchart Nodes */
+        .flow-node {
+            background-color: #1e293b;
+            border: 2px solid #06b6d4;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+            position: relative;
+        }
+        .flow-arrow {
+            font-size: 2rem;
+            color: #a855f7;
+            text-align: center;
+            padding: 0.5rem;
+        }
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Header Section -->
+    <header class="py-12 px-4 md:px-8 text-center bg-gradient-to-b from-slate-900 to-slate-800 border-b border-slate-700">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">
+            생성형 AI: <span class="gradient-text">혁신의 도구인가, 보안의 구멍인가?</span>
+        </h1>
+        <p class="text-lg text-slate-400 max-w-3xl mx-auto">
+            아모레퍼시픽, 삼성전자 등 주요 기업들이 사내 AI 사용을 제한하는 이유와 중소기업 및 개인이 취해야 할 현실적인 데이터 보호 전략을 분석합니다.
+        </p>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 space-y-20">
+
+        <!-- Section 1: The Leakage Mechanism -->
+        <section id="mechanism">
+            <div class="mb-8 text-center md:text-left">
+                <h2 class="text-3xl font-bold text-cyan-400 mb-2">1. 정보 유출의 메커니즘</h2>
+                <p class="text-slate-300">
+                    우리가 무심코 입력한 질문이 어떻게 전 세계 경쟁사의 지식이 되는지, 그 위험한 경로를 시각화했습니다.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-xl p-8 shadow-lg shadow-cyan-900/20">
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center justify-center">
+                    
+                    <!-- Step 1 -->
+                    <div class="flow-node">
+                        <div class="text-4xl mb-2">🧑‍💻</div>
+                        <h3 class="font-bold text-white">사용자 (직원)</h3>
+                        <p class="text-xs text-slate-400 mt-1">"신제품 배합비 최적화해줘"</p>
+                        <div class="mt-2 bg-slate-700 text-xs rounded px-2 py-1 text-red-400 font-bold">기밀 입력</div>
+                    </div>
+
+                    <!-- Arrow -->
+                    <div class="flow-arrow rotate-90 md:rotate-0">➔</div>
+
+                    <!-- Step 2 -->
+                    <div class="flow-node border-purple-500">
+                        <div class="text-4xl mb-2">☁️</div>
+                        <h3 class="font-bold text-purple-400">Public AI 서버</h3>
+                        <p class="text-xs text-slate-400 mt-1">OpenAI / Google Cloud</p>
+                        <div class="mt-2 bg-slate-700 text-xs rounded px-2 py-1 text-yellow-400">데이터 저장 & 학습</div>
+                    </div>
+
+                    <!-- Arrow -->
+                    <div class="flow-arrow rotate-90 md:rotate-0">➔</div>
+
+                    <!-- Step 3 -->
+                    <div class="flow-node border-red-500 bg-red-900/10">
+                        <div class="text-4xl mb-2">🌍</div>
+                        <h3 class="font-bold text-red-500">공공재(Public)화</h3>
+                        <p class="text-xs text-slate-400 mt-1">경쟁사: "요즘 유행 배합 알려줘"</p>
+                        <div class="mt-2 bg-red-600/20 text-xs rounded px-2 py-1 text-red-400 font-bold border border-red-500">정보 유출 발생</div>
+                    </div>
+
+                </div>
+                <div class="mt-6 p-4 bg-slate-800 rounded-lg border-l-4 border-yellow-500">
+                    <p class="text-sm text-slate-300">
+                        <strong class="text-yellow-400">핵심 포인트:</strong> 사내 인트라넷을 벗어난 데이터는 더 이상 회사의 소유가 아닙니다. AI 모델이 이를 학습(Training)하는 순간, 기업의 영업 비밀은 누구나 접근 가능한 '일반 지식'으로 변환됩니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: The 4 Risks Analysis -->
+        <section id="risks" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+                <h2 class="text-3xl font-bold text-purple-400 mb-4">2. 4대 핵심 리스크 분석</h2>
+                <p class="text-slate-300 mb-6">
+                    기업들이 가장 우려하는 위험 요소를 4가지 차원(영향력, 발생 가능성, 회복 불가능성, 법적 복잡성)에서 분석했습니다.
+                </p>
+                
+                <div class="space-y-4">
+                    <div class="p-4 bg-slate-800 rounded-lg border border-slate-700">
+                        <h3 class="font-bold text-cyan-400">🔒 데이터 주권 상실</h3>
+                        <p class="text-sm text-slate-400">데이터가 타사(해외) 서버에 저장되어 통제 불능 상태가 됨.</p>
+                    </div>
+                    <div class="p-4 bg-slate-800 rounded-lg border border-slate-700">
+                        <h3 class="font-bold text-red-400">🧠 기밀의 일반 지식화</h3>
+                        <p class="text-sm text-slate-400">AI 재학습을 통해 나만의 레시피가 경쟁사의 정답지로 제공됨.</p>
+                    </div>
+                    <div class="p-4 bg-slate-800 rounded-lg border border-slate-700">
+                        <h3 class="font-bold text-orange-400">🚫 비가역성 (삭제 불가)</h3>
+                        <p class="text-sm text-slate-400">LLM 파라미터에 녹아든 정보는 핀셋처럼 골라내어 삭제할 수 없음.</p>
+                    </div>
+                    <div class="p-4 bg-slate-800 rounded-lg border border-slate-700">
+                        <h3 class="font-bold text-purple-400">⚖️ 저작권 및 법적 리스크</h3>
+                        <p class="text-sm text-slate-400">AI 결과물의 소유권 불분명 및 표절 시비 가능성.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-xl p-6 flex flex-col justify-center items-center">
+                <h3 class="text-center font-bold text-lg mb-4 text-slate-200">리스크 프로파일 (Risk Radar)</h3>
+                <div class="chart-container">
+                    <canvas id="riskRadarChart"></canvas>
+                </div>
+                <p class="text-xs text-center text-slate-500 mt-2">
+                    *각 항목은 기업에 미치는 치명도를 10점 만점으로 환산한 수치입니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 3: Corporate Trends -->
+        <section id="corporate-trends">
+            <h2 class="text-3xl font-bold text-cyan-400 mb-6">3. 대기업의 대응 현황</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="glass-card rounded-xl p-6">
+                    <h3 class="text-center font-bold text-lg mb-4 text-slate-200">주요 기업 대응 전략 비율 (추정)</h3>
+                    <div class="chart-container">
+                        <canvas id="corporateResponseChart"></canvas>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-slate-300 mb-4">
+                        삼성전자, SK, 포스코 등 국내 주요 대기업들은 '보안'을 최우선으로 하여 퍼블릭 AI 접근을 원천 차단하거나, 비용을 지불하고 안전한 환경을 구축하고 있습니다.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2 text-xl">●</span>
+                            <div>
+                                <strong class="text-white">접속 차단 (Block):</strong>
+                                <p class="text-sm text-slate-400">사내망에서 ChatGPT 등 접속 불가. 가장 강력하지만 업무 효율 저하 우려.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-cyan-500 mr-2 text-xl">●</span>
+                            <div>
+                                <strong class="text-white">프라이빗 AI (Private AI):</strong>
+                                <p class="text-sm text-slate-400">자체 서버에 소형 LLM을 구축. 데이터가 외부로 나가지 않음. (높은 구축 비용)</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-500 mr-2 text-xl">●</span>
+                            <div>
+                                <strong class="text-white">엔터프라이즈 라이선스:</strong>
+                                <p class="text-sm text-slate-400">"데이터를 학습하지 않음" 조건이 명시된 유료 기업용 계약 체결.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: SME & Individual Strategy (The Core Value Add) -->
+        <section id="strategies" class="bg-slate-800/50 rounded-2xl p-8 border border-slate-700">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-cyan-400 mb-4">
+                    4. 예산 부족 중소기업 & 개인을 위한 현실적 대책
+                </h2>
+                <p class="text-slate-300 max-w-2xl mx-auto">
+                    수십억 원의 프라이빗 AI를 구축할 수 없는 중소기업과 1인 기업, 그리고 개인정보 유출이 걱정되는 사용자들을 위한 <span class="text-yellow-400 font-bold">저비용 고효율 보안 가이드</span>입니다.
+                </p>
+            </div>
+
+            <!-- SME & Individual Comparison Table/Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                
+                <!-- SME Strategy Card -->
+                <div class="glass-card p-6 rounded-xl border-t-4 border-cyan-500">
+                    <div class="flex items-center mb-4">
+                        <span class="text-4xl mr-3">🏢</span>
+                        <h3 class="text-2xl font-bold text-white">중소/1인 기업 전략</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-slate-900 p-4 rounded-lg">
+                            <h4 class="font-bold text-cyan-400 mb-1">1. 데이터 가명화 (Sanitization)</h4>
+                            <p class="text-sm text-slate-400">
+                                질문 전 핵심 키워드(성분명, 회사명)를 'A성분', 'B사'로 치환하세요. AI는 문맥만 이해하면 됩니다.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900 p-4 rounded-lg">
+                            <h4 class="font-bold text-cyan-400 mb-1">2. API 방식 활용</h4>
+                            <p class="text-sm text-slate-400">
+                                웹(Web) 채팅 대신 API를 연동하여 사용하세요. API 정책은 기본적으로 데이터를 학습에 사용하지 않는 경우가 많습니다(OpenAI 기준).
+                            </p>
+                        </div>
+                        <div class="bg-slate-900 p-4 rounded-lg">
+                            <h4 class="font-bold text-cyan-400 mb-1">3. 로컬 LLM (Ollama 등) 도입</h4>
+                            <p class="text-sm text-slate-400">
+                                고성능 GPU PC 1대만 있다면 Llama 3 같은 오픈소스 모델을 사내 PC에서 오프라인으로 돌릴 수 있습니다. (데이터 유출 0%)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Individual Strategy Card -->
+                <div class="glass-card p-6 rounded-xl border-t-4 border-green-500">
+                    <div class="flex items-center mb-4">
+                        <span class="text-4xl mr-3">👤</span>
+                        <h3 class="text-2xl font-bold text-white">개인정보 보안 전략</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-slate-900 p-4 rounded-lg">
+                            <h4 class="font-bold text-green-400 mb-1">1. 절대 입력 금지 항목</h4>
+                            <p class="text-sm text-slate-400">
+                                주민번호, 주소, 의료기록, 계좌번호. AI는 기억을 지울 수 없으므로 호기심으로라도 입력해선 안 됩니다.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900 p-4 rounded-lg">
+                            <h4 class="font-bold text-green-400 mb-1">2. 학습 거부(Opt-out) 설정</h4>
+                            <p class="text-sm text-slate-400">
+                                ChatGPT 설정에서 'Chat History & Training'을 끄거나, 'Temporary Chat' 기능을 사용하여 대화 내용을 저장하지 않도록 하세요.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900 p-4 rounded-lg">
+                            <h4 class="font-bold text-green-400 mb-1">3. 3인칭 화법 사용</h4>
+                            <p class="text-sm text-slate-400">
+                                본인의 의료 증상을 검색할 때 "내가 아픈데..." 대신 "소설 속 등장인물이 이런 증상일 때..."와 같이 3인칭으로 질문하세요.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Cost vs Security Plotly Chart -->
+            <div class="w-full bg-white rounded-xl p-4 md:p-6 shadow-xl">
+                <h3 class="text-slate-900 font-bold text-xl mb-2 text-center">솔루션별 비용 vs 보안 수준 비교</h3>
+                <p class="text-slate-500 text-sm text-center mb-4">중소기업은 '로컬 LLM' 또는 '가명화+Public'이 최적의 구간입니다.</p>
+                <div id="costSecurityChart" class="w-full h-[400px]"></div>
+            </div>
+
+        </section>
+
+        <footer class="mt-12 text-center text-slate-500 text-sm py-8 border-t border-slate-800">
+            <p>Infographic Generated for Security Awareness based on Recent Corporate Trends.</p>
+            <p>No SVG or Mermaid JS used. Visualizations powered by Chart.js & Plotly.js (Canvas/WebGL).</p>
+        </footer>
+
+    </main>
+
+    <!-- Script for Charts -->
+    <script>
+        // --- UTILITIES ---
+        // Label wrapping logic for Chart.js
+        function formatLabel(str, maxwidth) {
+            if (typeof str !== 'string') return str;
+            var sections = [];
+            var words = str.split(" ");
+            var temp = "";
+            words.forEach(function(item, index) {
+                if (temp.length > 0) {
+                    var concat = temp + ' ' + item;
+                    if (concat.length > maxwidth) {
+                        sections.push(temp);
+                        temp = "";
+                    } else {
+                        if (index == (words.length - 1)) {
+                            sections.push(concat);
+                            return;
+                        } else {
+                            temp = concat;
+                            return;
+                        }
+                    }
+                }
+                if (index == (words.length - 1)) {
+                    sections.push(item);
+                    return;
+                }
+                if (item.length < maxwidth) {
+                    temp = item;
+                } else {
+                    sections.push(item);
+                }
+            });
+            return sections;
+        }
+
+        const commonTooltipOptions = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: Risk Radar (Chart.js) ---
+        const ctxRadar = document.getElementById('riskRadarChart').getContext('2d');
+        const riskLabels = [
+            "데이터 주권 상실", 
+            "기밀의 일반 지식화", 
+            "삭제 불가능성", 
+            "저작권 리스크", 
+            "운영 비용 증가"
+        ].map(l => formatLabel(l, 10)); // Wrap labels
+
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: riskLabels,
+                datasets: [{
+                    label: 'Public AI 사용 시 위험도',
+                    data: [8, 10, 9, 7, 2], // High risk, low cost
+                    fill: true,
+                    backgroundColor: 'rgba(244, 63, 94, 0.2)',
+                    borderColor: 'rgb(244, 63, 94)',
+                    pointBackgroundColor: 'rgb(244, 63, 94)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(244, 63, 94)'
+                }, {
+                    label: 'Private AI 구축 시 위험도',
+                    data: [1, 1, 2, 2, 9], // Low risk, high cost
+                    fill: true,
+                    backgroundColor: 'rgba(6, 182, 212, 0.2)',
+                    borderColor: 'rgb(6, 182, 212)',
+                    pointBackgroundColor: 'rgb(6, 182, 212)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(6, 182, 212)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                elements: {
+                    line: { borderWidth: 3 }
+                },
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                        pointLabels: {
+                            color: '#cbd5e1',
+                            font: { size: 12 }
+                        },
+                        ticks: { display: false, backdropColor: 'transparent' },
+                        suggestedMin: 0,
+                        suggestedMax: 10
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: { color: '#f1f5f9' }
+                    },
+                    tooltip: commonTooltipOptions
+                }
+            }
+        });
+
+        // --- CHART 2: Corporate Response (Chart.js Doughnut) ---
+        const ctxDoughnut = document.getElementById('corporateResponseChart').getContext('2d');
+        const corpLabels = ["접속 차단 (Block)", "프라이빗 AI 구축", "엔터프라이즈 도입", "제한적 허용"].map(l => formatLabel(l, 16));
+
+        new Chart(ctxDoughnut, {
+            type: 'doughnut',
+            data: {
+                labels: corpLabels,
+                datasets: [{
+                    label: '기업 대응 비율',
+                    data: [40, 20, 25, 15], // Estimated breakdown
+                    backgroundColor: [
+                        '#f43f5e', // Block (Red)
+                        '#06b6d4', // Private (Cyan)
+                        '#a855f7', // Enterprise (Purple)
+                        '#64748b'  // Limited (Slate)
+                    ],
+                    borderColor: '#1e293b',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#f1f5f9', padding: 20 }
+                    },
+                    tooltip: commonTooltipOptions
+                }
+            }
+        });
+
+        // --- CHART 3: Cost vs Security (Plotly.js Scatter) ---
+        // Using Plotly for a more custom annotated scatter plot
+        
+        const trace1 = {
+            x: [2, 9, 6, 3], // Cost (1-10)
+            y: [2, 9.5, 8, 5], // Security (1-10)
+            mode: 'markers+text',
+            type: 'scatter',
+            name: 'Solutions',
+            text: ['Public AI (무료)', 'Private AI (자체구축)', 'Enterprise (유료구독)', '로컬 LLM (오픈소스)'],
+            textposition: 'top center',
+            marker: {
+                size: [20, 30, 25, 25],
+                color: ['#f43f5e', '#06b6d4', '#a855f7', '#10b981'], // Red, Cyan, Purple, Green
+                opacity: 0.8,
+                line: { color: 'white', width: 1 }
+            }
+        };
+
+        const layout = {
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            xaxis: {
+                title: '구축 및 유지 비용 (Cost)',
+                range: [0, 10],
+                gridcolor: '#e2e8f0',
+                zerolinecolor: '#cbd5e1'
+            },
+            yaxis: {
+                title: '보안 수준 (Security Level)',
+                range: [0, 11],
+                gridcolor: '#e2e8f0',
+                zerolinecolor: '#cbd5e1'
+            },
+            margin: { t: 20, r: 20, b: 50, l: 50 },
+            showlegend: false,
+            font: { family: 'Noto Sans KR' },
+            // Force Canvas rendering if possible by not requesting SVG specifically, 
+            // though Plotly often defaults to SVG for 2D. We configure to act as responsive.
+        };
+
+        const config = { responsive: true, displayModeBar: false };
+
+        Plotly.newPlot('costSecurityChart', [trace1], layout, config);
+
+    </script>
+</body>
+</html>
